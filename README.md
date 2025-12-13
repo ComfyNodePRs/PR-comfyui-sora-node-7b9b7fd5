@@ -12,17 +12,43 @@ All nodes use only Python's standard library (with optional PIL/numpy support fo
 ## Installation
 
 1. Clone or copy this folder into the `ComfyUI/custom_nodes/` directory:
+
    ```bash
    cd ComfyUI/custom_nodes
    git clone <this repo> sora
    ```
-2. Restart ComfyUI so it can load the new nodes.
+
+   **重要**: 确保文件夹结构如下：
+
+   ```
+   ComfyUI/custom_nodes/sora/
+   ├── __init__.py          ← 必需！
+   ├── sora_node.py         ← 必需！
+   └── ...
+   ```
+
+2. **完全重启 ComfyUI**（关闭所有进程，然后重新启动）
+
+   - 不是刷新浏览器页面
+   - 需要完全关闭并重新启动 ComfyUI 服务器
+
 3. **Optional dependencies** (for better image handling):
 
    - `Pillow` (PIL): For processing PIL Image objects
    - `numpy`: For processing numpy array inputs
 
    These are optional - the nodes will work with file paths and base64 strings without them.
+
+### Verification
+
+After installation, verify the nodes are loaded:
+
+```bash
+cd ComfyUI/custom_nodes/sora
+python test_comfyui_load.py
+```
+
+If nodes don't appear in ComfyUI, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for help.
 
 ## Available Nodes
 
